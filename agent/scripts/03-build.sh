@@ -7,7 +7,6 @@ N="${NARDINI_SRC:-/opt/nardini-agent}"
 chmod 700 "$N"; cd "$N"
 git checkout -q -- app; git clean -fdq app/src
 NARDINI_SRC="$N" python3 "$HERE/scripts/02-apply.py"
-cp -r "$HERE/theme/icons/." app/src/main/res/
 NARDINI_SRC="$N" python3 "$HERE/theme/nardini_ui.py"
 export JAVA_HOME="${JAVA_HOME:-/usr/lib/jvm/java-17-openjdk-amd64}" ANDROID_HOME="${ANDROID_HOME:-/opt/android-sdk}"
 set +e

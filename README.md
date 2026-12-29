@@ -70,7 +70,7 @@ Commands are sent through `POST /rest/plugins/push/private/send`.
 |---|---|
 | `server/` | Installer, systemd services, configuration template and panel |
 | `agent/src/` | Java classes added to the agent |
-| `agent/theme/` | Custom icons and screens |
+| `agent/theme/` | Custom screens |
 | `agent/scripts/` | Base code download, build and QR code generation |
 | `windows/` | Server startup on Windows with WSL2 |
 
