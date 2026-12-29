@@ -1,14 +1,14 @@
-# Dados do ambiente e segredos
-servidor/pacote/sistema/ROOT.xml.modelo
-servidor/pacote/banco/
-servidor/pacote/arquivos/
-servidor/pacote/versao.txt
+# Environment data and secrets
+server/package/system/ROOT.xml.template
+server/package/database/
+server/package/files/
+server/package/version.txt
 *.secret
 *.jks
 *.keystore
 signing.properties
 
-# Binarios
+# Binaries
 *.apk
 *.aab
 *.war

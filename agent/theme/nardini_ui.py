@@ -1,5 +1,5 @@
-# Visual da Nardini no agente: tela de administrador, janela de senha, sem marca Headwind,
-# e saida direta para o launcher do sistema. Roda depois do 02-aplicar.py (NARDINI_SRC).
+# Nardini theme of the agent: administrator screen, password dialog, own branding and
+# direct exit to the system launcher. Runs after 02-apply.py (NARDINI_SRC).
 import os
 
 N = os.environ['NARDINI_SRC']
@@ -12,7 +12,7 @@ def edit(path, *pairs):
     s = open(path, encoding='utf-8').read()
     for old, new in pairs:
         if s.count(old) != 1:
-            raise SystemExit('trecho nao encontrado (ou repetido) em %s: %r' % (path, old[:70]))
+            raise SystemExit('snippet not found (or repeated) in %s: %r' % (path, old[:70]))
         s = s.replace(old, new)
     open(path, 'w', encoding='utf-8').write(s)
 
@@ -36,7 +36,7 @@ def vector(name, path):
           '    <path android:fillColor="#FFFFFFFF" android:pathData="%s"/>\n</vector>\n' % path)
 
 
-# ---------- cores ----------
+# ---------- colors ----------
 write(R + '/values/nardini_colors.xml', '''<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="nardini_bg_top">#00473A</color>
@@ -52,7 +52,7 @@ write(R + '/values/nardini_colors.xml', '''<?xml version="1.0" encoding="utf-8"?
 </resources>
 ''')
 
-# ---------- fundos ----------
+# ---------- backgrounds ----------
 write(R + '/drawable/nardini_bg.xml', '''<?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <gradient android:angle="270" android:startColor="@color/nardini_bg_top" android:endColor="@color/nardini_bg_bottom"/>
@@ -87,7 +87,7 @@ write(R + '/drawable/nardini_btn.xml', '''<?xml version="1.0" encoding="utf-8"?>
 </selector>
 ''')
 
-# ---------- icones (Material Icons, Apache 2.0) ----------
+# ---------- icons (Material Icons, Apache 2.0) ----------
 vector('nardini_ic_settings', 'M19.14,12.94c0.04,-0.3 0.06,-0.61 0.06,-0.94c0,-0.32 -0.02,-0.64 -0.07,-0.94l2.03,-1.58c0.18,-0.14 0.23,-0.41 0.12,-0.61l-1.92,-3.32c-0.12,-0.22 -0.37,-0.29 -0.59,-0.22l-2.39,0.96c-0.5,-0.38 -1.03,-0.7 -1.62,-0.94L14.4,2.81c-0.04,-0.24 -0.24,-0.41 -0.48,-0.41h-3.84c-0.24,0 -0.43,0.17 -0.47,0.41L9.25,5.35C8.66,5.59 8.12,5.92 7.63,6.29L5.24,5.33c-0.22,-0.08 -0.47,0 -0.59,0.22L2.74,8.87C2.62,9.08 2.66,9.34 2.86,9.48l2.03,1.58C4.84,11.36 4.8,11.69 4.8,12s0.02,0.64 0.07,0.94l-2.03,1.58c-0.18,0.14 -0.23,0.41 -0.12,0.61l1.92,3.32c0.12,0.22 0.37,0.29 0.59,0.22l2.39,-0.96c0.5,0.38 1.03,0.7 1.62,0.94l0.36,2.54c0.05,0.24 0.24,0.41 0.48,0.41h3.84c0.24,0 0.44,-0.17 0.47,-0.41l0.36,-2.54c0.59,-0.24 1.13,-0.56 1.62,-0.94l2.39,0.96c0.22,0.08 0.47,0 0.59,-0.22l1.92,-3.32c0.12,-0.22 0.07,-0.47 -0.12,-0.61L19.14,12.94zM12,15.6c-1.98,0 -3.6,-1.62 -3.6,-3.6s1.62,-3.6 3.6,-3.6s3.6,1.62 3.6,3.6S13.98,15.6 12,15.6z')
 vector('nardini_ic_unlock', 'M12,17c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM18,8h-1V6c0,-2.76 -2.24,-5 -5,-5S7,3.24 7,6h1.9c0,-1.71 1.39,-3.1 3.1,-3.1 1.71,0 3.1,1.39 3.1,3.1v2H6c-1.1,0 -2,0.9 -2,2v10c0,1.1 0.9,2 2,2h12c1.1,0 2,-0.9 2,-2V10c0,-1.1 -0.9,-2 -2,-2zM18,20H6V10h12v10z')
 vector('nardini_ic_home', 'M10,20v-6h4v6h5v-8h3L12,3 2,12h3v8z')
@@ -99,7 +99,7 @@ vector('nardini_ic_restart', 'M17.65,6.35C16.2,4.9 14.21,4 12,4c-4.42,0 -7.99,3.
 vector('nardini_ic_sync', 'M12,4V1L8,5l4,4V6c3.31,0 6,2.69 6,6 0,1.01 -0.25,1.97 -0.7,2.8l1.46,1.46C19.54,15.03 20,13.57 20,12c0,-4.42 -3.58,-8 -8,-8zM12,18c-3.31,0 -6,-2.69 -6,-6 0,-1.01 0.25,-1.97 0.7,-2.8L5.24,7.74C4.46,8.97 4,10.43 4,12c0,4.42 3.58,8 8,8v3l4,-4 -4,-4v3z')
 vector('nardini_ic_chevron', 'M10,6L8.59,7.41 13.17,12l-4.58,4.59L10,18l6,-6z')
 
-# ---------- tela de administrador ----------
+# ---------- administrator screen ----------
 def row(icon, title, sub, click, id_=None, danger=False, hidden=False, first=False):
     tint = '@color/nardini_danger' if danger else '@color/nardini_green'
     color = '@color/nardini_danger' if danger else '@color/nardini_text'
@@ -170,7 +170,7 @@ def card(title, rows):
 
 
 layout = '''<?xml version="1.0" encoding="utf-8"?>
-<!-- Baseado no Headwind MDM (Apache License 2.0). Visual da Nardini. -->
+<!-- Based on Headwind MDM (Apache License 2.0). Nardini theme. -->
 <layout>
 
     <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -235,18 +235,18 @@ layout = '''<?xml version="1.0" encoding="utf-8"?>
                     android:textSize="14sp"
                     android:textStyle="bold"
                     android:textColor="@color/nardini_text"/>
-''' + card('Aparelho',
-           row('nardini_ic_settings', 'Abrir configurações', 'Configurações do Android, liberadas por pouco tempo', 'allowSettings', first=True)
-           + row('nardini_ic_unlock', 'Remover restrições', 'Libera as restrições do sistema neste aparelho', 'clearRestrictions')
-           + row('nardini_ic_home', 'Sair para o launcher do sistema', 'Abre a tela inicial original do celular', 'exitToSystemLauncher', 'systemLauncherButton')
-           + row('nardini_ic_sync', 'Atualizar configuração', 'Baixa a configuração do servidor', 'updateConfig', hidden=True)) \
-    + card('Conexão',
-           row('nardini_ic_id', 'Alterar ID do dispositivo', 'Nome deste aparelho no painel', 'changeDeviceId', first=True)
-           + row('nardini_ic_server', 'Alterar URL do servidor', 'Endereço do servidor MDM', 'changeServerUrl')
-           + row('nardini_ic_wifi', 'Resetar políticas de rede', 'Use se o aparelho ficou sem internet', 'resetNetworkPolicy', 'resetNetworkButton')) \
-    + card('Avançado',
-           row('nardini_ic_shield', 'Resetar permissões', 'Pede de novo as permissões do agente', 'resetPermissions', 'resetPermissionsButton', first=True)
-           + row('nardini_ic_restart', 'Reiniciar dispositivo', 'Desliga e liga o celular', 'reboot', 'rebootButton', danger=True)) \
+''' + card('Device',
+           row('nardini_ic_settings', 'Open settings', 'Android settings, unlocked for a short time', 'allowSettings', first=True)
+           + row('nardini_ic_unlock', 'Remove restrictions', 'Lifts the system restrictions on this device', 'clearRestrictions')
+           + row('nardini_ic_home', 'Exit to the system launcher', 'Opens the original home screen of the phone', 'exitToSystemLauncher', 'systemLauncherButton')
+           + row('nardini_ic_sync', 'Update configuration', 'Downloads the configuration from the server', 'updateConfig', hidden=True)) \
+    + card('Connection',
+           row('nardini_ic_id', 'Change device ID', 'Name of this device in the panel', 'changeDeviceId', first=True)
+           + row('nardini_ic_server', 'Change server URL', 'MDM server address', 'changeServerUrl')
+           + row('nardini_ic_wifi', 'Reset network policies', 'Use if the device lost its internet connection', 'resetNetworkPolicy', 'resetNetworkButton')) \
+    + card('Advanced',
+           row('nardini_ic_shield', 'Reset permissions', 'Asks for the agent permissions again', 'resetPermissions', 'resetPermissionsButton', first=True)
+           + row('nardini_ic_restart', 'Restart device', 'Turns the phone off and on', 'reboot', 'rebootButton', danger=True)) \
     + '''
             </LinearLayout>
         </ScrollView>
@@ -266,9 +266,9 @@ edit(J + '/ui/AdminActivity.java',
       '        getWindow().setStatusBarColor(0xFF00473A);\n'
       '        getWindow().setNavigationBarColor(0xFF001F19);\n'))
 
-# ---------- janela de senha ----------
+# ---------- password dialog ----------
 write(R + '/layout/dialog_enter_password.xml', '''<?xml version="1.0" encoding="utf-8"?>
-<!-- Baseado no Headwind MDM (Apache License 2.0). Visual da Nardini. -->
+<!-- Based on Headwind MDM (Apache License 2.0). Nardini theme. -->
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:tools="http://schemas.android.com/tools"
         xmlns:bind="http://schemas.android.com/apk/res-auto">
@@ -301,7 +301,7 @@ write(R + '/layout/dialog_enter_password.xml', '''<?xml version="1.0" encoding="
             android:textSize="20sp"
             android:textStyle="bold"
             android:textColor="@color/nardini_text"
-            android:text="Área do administrador"/>
+            android:text="Administrator area"/>
 
         <TextView
             android:layout_width="280dp"
@@ -311,7 +311,7 @@ write(R + '/layout/dialog_enter_password.xml', '''<?xml version="1.0" encoding="
             android:textSize="14sp"
             android:textColor="@color/nardini_danger"
             bind:boolToVisible="@{error}"
-            android:text="Senha incorreta. Tente de novo."/>
+            android:text="Wrong password. Try again."/>
 
         <TextView
             android:layout_width="280dp"
@@ -321,7 +321,7 @@ write(R + '/layout/dialog_enter_password.xml', '''<?xml version="1.0" encoding="
             android:textSize="14sp"
             android:textColor="@color/nardini_text_dim"
             bind:boolToVisible="@{!error}"
-            android:text="Digite a senha para liberar o aparelho"/>
+            android:text="Enter the password to unlock the device"/>
 
         <EditText
             android:id="@+id/password"
@@ -334,7 +334,7 @@ write(R + '/layout/dialog_enter_password.xml', '''<?xml version="1.0" encoding="
             android:textColor="@color/nardini_text"
             android:textColorHint="@color/nardini_text_dim"
             android:textSize="17sp"
-            android:hint="Senha"
+            android:hint="Password"
             android:inputType="textPassword"
             android:imeOptions="actionDone"
             android:singleLine="true"
@@ -355,7 +355,7 @@ write(R + '/layout/dialog_enter_password.xml', '''<?xml version="1.0" encoding="
                 android:textAllCaps="false"
                 android:textSize="16sp"
                 android:textColor="@color/nardini_text_dim"
-                android:text="Cancelar"
+                android:text="Cancel"
                 android:onClick="closeEnterPasswordDialog"/>
 
             <Button
@@ -369,7 +369,7 @@ write(R + '/layout/dialog_enter_password.xml', '''<?xml version="1.0" encoding="
                 android:textSize="16sp"
                 android:textStyle="bold"
                 android:textColor="#00241D"
-                android:text="Entrar"
+                android:text="Sign in"
                 bind:boolToDisable="@{loading}"
                 android:onClick="checkAdministratorPassword"/>
 
@@ -399,7 +399,7 @@ edit(J + '/ui/MainActivity.java',
       '            return false;\n'
       '        });\n'))
 
-# ---------- sair direto para o launcher do sistema ----------
+# ---------- direct exit to the system launcher ----------
 edit(J + '/ui/BaseActivity.java',
      ('        startActivity(Intent.createChooser(intent, getString(R.string.select_system_launcher, getString(R.string.white_app_name))));\n',
       '        // Nardini: open the system launcher directly; the chooser only if none is found\n'
@@ -427,4 +427,4 @@ edit(J + '/ui/BaseActivity.java',
 edit(R + '/values/strings.xml',
      ('<string name="app_name" translatable="false">Headwind MDM</string>',
       '<string name="app_name" translatable="false">MDM Nardini</string>'))
-print('visual Nardini aplicado')
+print('Nardini theme applied')

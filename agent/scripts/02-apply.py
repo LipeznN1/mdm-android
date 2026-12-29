@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-# Aplica as alteracoes sobre o clone limpo. Cada troca exige exatamente 1 ocorrencia.
+# Applies the changes to the clean clone. Each replacement requires exactly 1 match.
 import shutil, sys, os
-N = os.environ.get('NARDINI_SRC', '/opt/agente-nardini-novo')
-F = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'fonte')
+N = os.environ.get('NARDINI_SRC', '/opt/nardini-agent')
+F = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src')
 J = N + '/app/src/main/java/com/hmdm/launcher'
 R = N + '/app/src/main/res/drawable'
 
@@ -14,7 +14,7 @@ def edit(path, *pairs):
     for old, new in pairs:
         n = s.count(old)
         if n != 1:
-            sys.exit('%s: %d ocorrencias de:\n%s' % (path, n, old))
+            sys.exit('%s: %d matches of:\n%s' % (path, n, old))
         s = s.replace(old, new)
     if crlf:
         s = s.replace('\n', '\r\n')
@@ -116,7 +116,7 @@ edit(J + '/ui/AppShortcutManager.java',
 edit(J + '/ui/BaseAppListAdapter.java',
      ('                        Intent i = new Intent(appInfo.intent);\n                        i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);\n',
       '                        if (appInfo.intent.startsWith("android.settings.panel.")) {\n'
-      '                            // The "Wi-Fi e redes" shortcut of the panel must work in the kiosk\n'
+      '                            // The "Wi-Fi and networks" shortcut of the panel must work in the kiosk\n'
       '                            com.hmdm.launcher.util.NardiniLocks.allowSettingsTemporarily(parentActivity);\n'
       '                        }\n'
       '                        Intent i = new Intent(appInfo.intent);\n                        i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);\n'))
@@ -153,7 +153,7 @@ edit(J + '/json/PushMessage.java',
       '    public static final String TYPE_APP_CONFIG_UPDATED = "appConfigUpdated";\n'))
 
 edit(J + '/helper/ConfigUpdater.java',
-     # Correcao oficial (h-mdm/hmdm-android 0c515a7): no primeiro cadastro ainda nao ha configuracao
+     # Upstream fix (h-mdm/hmdm-android 0c515a7): there is no configuration yet on the first enrollment
      ('    private void lockBackOnFailure() {\n'
       '        Utils.lockUserRestrictions(context, settingsHelper.getConfig().getRestrictions());\n',
       '    private void lockBackOnFailure() {\n'
@@ -222,4 +222,4 @@ edit(J + '/ui/MainActivity.java',
       '    private void startActivityOptionalResult(Intent intent, Integer requestCode) {\n'
       '        // Location, password and other system settings required by the configuration\n'
       '        NardiniLocks.allowSettingsTemporarily(this);\n'))
-print('alteracoes aplicadas')
+print('changes applied')

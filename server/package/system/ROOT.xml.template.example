@@ -4,7 +4,7 @@
     <Parameter name="JDBC.driver"   value="org.postgresql.Driver"/>
     <Parameter name="JDBC.url"      value="jdbc:postgresql://localhost:5432/hmdm"/>
     <Parameter name="JDBC.username" value="hmdm"/>
-    <Parameter name="JDBC.password" value="GERADA_PELO_INSTALADOR"/>
+    <Parameter name="JDBC.password" value="SET_BY_THE_INSTALLER"/>
 
     <!-- This directory is used to as a base directory to store app data -->
     <Parameter name="base.directory" value="/var/lib/tomcat9/work"/>
@@ -13,7 +13,7 @@
     <Parameter name="files.directory" value="/var/lib/tomcat9/work/files"/>
 
     <!-- URL used to open Headwind MDM control panel -->
-    <Parameter name="base.url" value="http://IP_DO_SERVIDOR:8080"/>
+    <Parameter name="base.url" value="http://SERVER_IP:8080"/>
 
     <!-- private / shared; shared can be used only in Enterprise solution -->
     <Parameter name="usage.scenario" value="private" />
@@ -23,7 +23,7 @@
     <Parameter name="secure.enrollment" value="1"/>
     <!-- A shared secret between mobile app and control panel. 
          Don't change this unless you know what you're doing -->
-    <Parameter name="hash.secret" value="DEFINA_O_HASH_SECRET"/>
+    <Parameter name="hash.secret" value="SET_THE_HASH_SECRET"/>
     <!-- If set to 1, Strict-Transport-Security (HSTS) is turned on -->
 <!--    <Parameter name="strict.transport.security" value="${strict.transport.security}"/> -->
 
@@ -41,7 +41,7 @@
     <Parameter name="role.orgadmin.id" value="2"/>
 
     <!-- Swagger Docs UI location -->
-    <Parameter name="swagger.host" value="IP_DO_SERVIDOR:8080"/>
+    <Parameter name="swagger.host" value="SERVER_IP:8080"/>
     <Parameter name="swagger.base.path" value="/rest"/>
 
     <Parameter name="initialization.completion.signal.file" value="/var/lib/tomcat9/work/hmdm_install_flag"/>
@@ -63,7 +63,7 @@
     <!-- Optional tag for MQTT authentication for more security
          (supported by Headwind MDM launcher v5.05 and above) -->
     <Parameter name="mqtt.auth" value="1"/>
-    <Parameter name="mqtt.admin.password" value="DEFINA_A_SENHA_MQTT" override="false"/> 
+    <Parameter name="mqtt.admin.password" value="SET_THE_MQTT_PASSWORD" override="false"/> 
 
     <!-- If you have any reverse proxies, specify them here (IP addresses, 
     comma-separated) for correct logging of IP addresses -->
