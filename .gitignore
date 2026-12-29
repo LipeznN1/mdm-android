@@ -1,0 +1,17 @@
+# Dados do ambiente e segredos
+servidor/pacote/sistema/ROOT.xml.modelo
+servidor/pacote/banco/
+servidor/pacote/arquivos/
+servidor/pacote/versao.txt
+*.secret
+*.jks
+*.keystore
+signing.properties
+
+# Binarios
+*.apk
+*.aab
+*.war
+*.tar.gz
+*.sql.gz
+*.dump

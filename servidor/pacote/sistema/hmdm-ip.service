@@ -1,0 +1,11 @@
+[Unit]
+Description=Atualiza o IP do Headwind MDM (endereco e links de download) antes do Tomcat
+After=network-online.target postgresql.service
+Wants=network-online.target postgresql.service
+Before=tomcat9.service
+[Service]
+Type=oneshot
+TimeoutStartSec=150
+ExecStart=/opt/hmdm/atualizar-ip.sh "" --sem-reiniciar
+[Install]
+WantedBy=multi-user.target
